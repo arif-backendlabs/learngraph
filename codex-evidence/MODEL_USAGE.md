@@ -15,3 +15,15 @@ The human operator supplied this selection rationale in the initial model eviden
 Medium reasoning effort is appropriate for repository initialization, structured documentation, persistent engineering instructions and evidence framework creation. This task does not require complex algorithm design or deep architectural analysis. Higher reasoning effort will be reserved for tasks where complexity and engineering risk justify it.
 
 The full initialization brief restates the rationale and is preserved in the [initialization task evidence](stages/00-initialization/INIT-001.md). This log records selections for work performed. Recommendations for future tasks belong in planning material.
+
+## UND-001 — Understand the LearnGraph Problem
+
+- Task ID: `UND-001`
+- Lifecycle stage: Understand
+- Date: 2026-11-29
+- Selected model: GPT-6.2 Sol
+- Reasoning effort: High
+- Selection and metadata source: Human operator
+- Independent runtime verification: `NOT_RECORDED`
+
+The operator selected High reasoning effort to analyze ambiguous requirements, challenge product assumptions, evaluate alternatives, identify meaningful differentiation and establish measurable success criteria. [Discovery brief and task evidence](stages/01-understand/UND-001.md)

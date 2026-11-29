@@ -68,7 +68,7 @@ The intended audience includes school students, university students, software en
 
 ## Competition MVP
 
-Prioritize a complete adaptive learning journey. A learner encounters a diagnostic question, receives targeted remediation for a misconception or prerequisite gap, attempts a different reassessment question and sees the graph and next action update from the resulting evidence. The initial audience, learning topic and exact MVP boundaries are open.
+The approved MVP serves adult technical learners and uses consistent hashing followed by distributed caching as the two-session demonstration. A learner can take an optional diagnostic, receive targeted remediation and attempt a fresh reassessment. In the separate session, saved evidence and inspectable prerequisite relationships support a traceable recommendation. The initial pilot is restricted to adults aged 18 or older. The two-lesson boundary is specific to the MVP. [Approved MVP requirements and future roadmap](PRODUCT_REQUIREMENTS.md)
 
 AI generates educational content and structured evaluation suggestions. The deterministic backend controls prerequisite traversal, mastery calculations, learning decisions, state transitions and persistence.
 

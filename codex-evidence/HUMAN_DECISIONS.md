@@ -5,6 +5,39 @@
 - The human operator directed a documentation-only initialization and retained responsibility for product decisions, architecture approvals, code reviews and submission.
 - The human operator supplied GPT-6.2 Sol with Medium reasoning effort as the selection for INIT-001. [Model usage](MODEL_USAGE.md)
 - The human operator instructed the use of provisional stage terminology until workshop confirmation and called for architecture evaluation during Design. [Competition requirements](../docs/COMPETITION_RULES.md) · [Product context](../docs/PRODUCT_CONTEXT.md)
-- Initialization review and commit approval are `PENDING_HUMAN_INPUT`. [Task record](stages/00-initialization/INIT-001.md)
+- On 2026-11-29, the human operator explicitly approved INIT-001 in the chat follow-up to the UND-001 preflight. Approval covered the repository documentation structure, `AGENTS.md`, the Codex Evidence Pack structure, the evidence recording templates and the initial product context as a hypothesis. At that checkpoint, the proposed stack, final MVP scope, target audience and official lifecycle stage names were still open. The operator authorized a local initialization commit if needed and directed that nothing be pushed automatically. [Initialization task record](stages/00-initialization/INIT-001.md)
+
+## UND-001 — 2026-11-29
+
+- The human operator authorized the start of Understand and directed Codex to begin the discovery interview. Product requirements were deferred until discovery answers arrived. The Plan stage requires separate direction.
+- In the second interview reply, the operator agreed to compare LearnGraph with a conversational tutor that asks targeted follow-up questions. They asked for evidence that prerequisite relationships and saved learning evidence add functional value. [Second-batch response](stages/01-understand/UND-001.md#second-batch--human-responses)
+- In the third interview reply, the operator proposed software engineers, computer science students and other technical learners as the first audience, with consistent hashing as the leading example. They proposed testing a later distributed caching session and comparing guided conversation, saved concept-level evidence and saved evidence with prerequisite relationships. They asked to test whether the graph adds functional value beyond saved evidence. Audience, demo scope and requirements were still under review. [Third-batch response](stages/01-understand/UND-001.md#third-batch--human-responses)
+- In the fourth interview reply, the operator specified two separately started sessions using persisted learner state, an inspectable graph, a live OpenAI mode and a labelled deterministic synthetic mode. They selected the two-condition comparison with an evidence-aware baseline, prioritized recommendation relevance and required the rubric to be defined before comparison. They offered to review a lightweight walkthrough. Additional pilot participants are unconfirmed. The operator requested six Understand deliverables for review, with approval still pending. [Fourth-batch response](stages/01-understand/UND-001.md#fourth-batch--human-responses)
+
+### Final audit request — 2026-11-29
+
+The operator explicitly approved these directions in the UND-001 final requirements audit request.
+
+- Technical learners as the initial competition audience.
+- An adult-only initial pilot, aged 18 or older.
+- Consistent hashing and distributed caching as the representative two-session demonstration.
+- Persistent concept-level learning evidence.
+- Inspectable prerequisite relationships.
+- Transparent and evidence-based learning recommendations.
+- Learner control over diagnostic interruptions.
+- Three comparative runs per scenario for the initial engineering evaluation, with no claim of statistical significance.
+- A fair comparison with an evidence-aware tutor without explicit prerequisite relationships.
+- A clearly labelled deterministic demo mode alongside live AI functionality.
+
+At the audit checkpoint, scoring thresholds and final UND-001 approval were still pending. [Final requirements audit](stages/01-understand/UND-001.md#final-requirements-audit)
+
+### Final human approval — 2026-11-29
+
+In the UND-001 final approval message, the operator approved the Understand deliverables, revised requirements, MVP scope and evaluation protocol. The approved MVP serves adult technical learners with minimal onboarding, free-text goals bounded to consistent hashing and distributed caching, one reviewed concept map, a focused exercise set, interactive AI teaching, optional diagnostics, separate evaluation of answers and reasoning, possible misconception and prerequisite gap identification, targeted remediation and reassessment, persistent evidence, cross-session recommendations, inspectable prerequisite relationships, transparent explanations, live AI and a clearly labelled deterministic demo. The two-lesson boundary applies to the MVP. All 13 future capabilities stay on the roadmap.
+
+- The primary engineering comparison uses six synthetic scenarios and three runs per scenario per approach, for 18 per approach and 36 primary A/B runs. The baseline is an evidence-aware tutor without explicit prerequisite relationships.
+- The graph-enabled approach meets the comparative target if it gains at least 3 of 36 points in relevance or accuracy and traceability while matching or exceeding the baseline on the other dimension. It must also earn full relevance on all six critical runs, produce no more unnecessary checks than the baseline and zero in the sufficient-evidence and unrelated-gap cases, offer at most one unsolicited verification before continuation, and make zero references to nonexistent evidence.
+- Functional acceptance is independent of comparative performance. The application must meet its functional requirements in either comparison outcome. Record and investigate missed targets using the actual results and the frozen evaluation protocol. Educational-effectiveness claims require separate evidence.
+- The policy-matched comparison remains secondary and depends on feasibility and available time. The operator approved the local UND-001 completion commit. PLN-001 requires a separate instruction. [UND-001 approval and completion](stages/01-understand/UND-001.md#final-human-approval-and-completion)
 
 For later decisions, record the date, task ID, decision or feedback, source, supporting context and any follow-up. Use the [human review template](templates/HUMAN_REVIEW.md) for task reviews.

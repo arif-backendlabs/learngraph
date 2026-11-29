@@ -8,7 +8,7 @@ The intended learning loop diagnoses a gap, identifies a missing prerequisite or
 
 ## Project status
 
-Repository initialization is ready for human review. The application and runnable release are planned for later lifecycle stages.
+Repository initialization is approved. Understand is complete and human-approved. The Plan stage awaits explicit authorization. [UND-001 final approval and evidence](codex-evidence/stages/01-understand/UND-001.md#final-human-approval-and-completion)
 
 - [Persistent repository instructions](AGENTS.md)
 - [Competition requirements](docs/COMPETITION_RULES.md)

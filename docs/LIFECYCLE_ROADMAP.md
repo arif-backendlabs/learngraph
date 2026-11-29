@@ -11,4 +11,4 @@ Initialization prepares the repository and evidence framework before the eight o
 7. [Deploy](../codex-evidence/stages/07-deploy/README.md) — Produce a live URL or runnable release and verify the learner journey in the delivery environment.
 8. [Automate](../codex-evidence/stages/08-automate/README.md) — Automate approved repeatable checks and record the outcomes of real runs.
 
-The current review item is [INIT-001](../codex-evidence/stages/00-initialization/INIT-001.md).
+[INIT-001](../codex-evidence/HUMAN_DECISIONS.md#init-001--2026-11-29) is approved. [UND-001](../codex-evidence/stages/01-understand/UND-001.md) was completed and human-approved on 2026-11-29. PLN-001 awaits explicit authorization to start.
