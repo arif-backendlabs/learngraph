@@ -100,3 +100,13 @@ Finalization recorded the operator's design approval and revised capacity. A sep
 - Final integration harness review: Codex CLI `0.171.0-alpha.13.2` reported `gpt-6.2-sol` with medium reasoning for both the interrupted read-only run and the completed retry. Exact model variant and effort for implementation and supplemental review are `NOT_RECORDED`. [Interruption and review results](stages/04-build/DEP-001.md#final-integration-harness-remediation)
 - Browser harness remediation: the dedicated initial and final read-only reviews reported `gpt-6.2-sol`, medium reasoning and Codex CLI `0.171.0-alpha.13.2`. Exact model variant and effort for implementation are `NOT_RECORDED`. [Browser review evidence](stages/04-build/DEP-001.md#browser-harness-remediation)
 - Preview runbook remediation: the focused Codex CLI review headers reported `gpt-6.2-sol`, medium reasoning and read-only sandbox. Exact editing and supplemental review model variant and effort are `NOT_RECORDED`. [Runbook review evidence](stages/04-build/DEP-001.md#preview-runbook-remediation)
+
+## UX-001B — Ocean of Knowledge detailed UI design
+
+- Task ID: `UX-001B`
+- Lifecycle stage: Design, bounded documentation during Build
+- Date: 2026-11-30
+- Model metadata: GPT-6 family per session developer context. The exact model variant and reasoning effort are `NOT_RECORDED`.
+- Operator selection and rationale: `NOT_RECORDED`.
+- Work recorded: repository and artwork inspection, specification drafting, official references, solid-color contrast calculation and documentation consistency checks. [Task evidence](stages/03-design/UX-001B.md)
+- Finalization recorded the operator's approval, checked the documentation and Git scope, and prepared the authorized local commit. Model metadata for finalization is GPT-6 family per session developer context. The exact model variant, reasoning effort and operator selection are `NOT_RECORDED`. [Finalization evidence](stages/03-design/UX-001B.md#final-human-approval-and-finalization)
