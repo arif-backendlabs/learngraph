@@ -88,3 +88,15 @@ The task also covered managed verification, resumption after a reported usage-li
 The work reconciled visual design, accessibility, the existing learning and session behavior, and the approved delivery plan. The operator's rationale for the model and effort selection is `NOT_RECORDED`. [Design brief and task evidence](stages/03-design/UX-001A.md)
 
 Finalization recorded the operator's design approval and revised capacity. A separate model or effort selection for this follow-up and independent runtime metadata are `NOT_RECORDED`. [Approval and capacity decision](HUMAN_DECISIONS.md#ux-001a-final-human-approval-and-capacity-revision--2026-11-29)
+
+## DEP-001 — Protected hosted preview preparation
+
+- Date: 2026-11-29
+- Model metadata: GPT-6 family per session developer context. The exact model variant and reasoning effort are `NOT_RECORDED`.
+- Selection rationale: `NOT_RECORDED`.
+- Work recorded: provider documentation review, local build validation and read-only managed database checks. [Task evidence](stages/04-build/DEP-001.md)
+- Authorized follow-up: implemented hosted TLS, added focused tests, ran local validation and verified managed TLS. Separate exact model and effort metadata remain `NOT_RECORDED`. [Implementation evidence](stages/04-build/DEP-001.md#hosted-runtime-implementation)
+- Dedicated reviews: the Codex CLI runtime reported `gpt-6.2-sol` with medium reasoning in a read-only sandbox for the original uncommitted review and the repeat after remediation. [Original review](stages/04-build/DEP-001.md#hosted-tls-security-and-code-review) · [Remediation and repeat review](stages/04-build/DEP-001.md#review-finding-remediation)
+- Final integration harness review: Codex CLI `0.171.0-alpha.13.2` reported `gpt-6.2-sol` with medium reasoning for both the interrupted read-only run and the completed retry. Exact model variant and effort for implementation and supplemental review are `NOT_RECORDED`. [Interruption and review results](stages/04-build/DEP-001.md#final-integration-harness-remediation)
+- Browser harness remediation: the dedicated initial and final read-only reviews reported `gpt-6.2-sol`, medium reasoning and Codex CLI `0.171.0-alpha.13.2`. Exact model variant and effort for implementation are `NOT_RECORDED`. [Browser review evidence](stages/04-build/DEP-001.md#browser-harness-remediation)
+- Preview runbook remediation: the focused Codex CLI review headers reported `gpt-6.2-sol`, medium reasoning and read-only sandbox. Exact editing and supplemental review model variant and effort are `NOT_RECORDED`. [Runbook review evidence](stages/04-build/DEP-001.md#preview-runbook-remediation)

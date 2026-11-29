@@ -2,13 +2,13 @@ import "server-only";
 
 import { Pool, type PoolClient } from "pg";
 import type { Principal } from "@/server/auth/principal";
-import { databaseUrl } from "@/server/env";
+import { databaseConfig } from "@/server/env";
 
 let pool: Pool | undefined;
 
 export async function scoped<T>(principal: Principal, run: (client: PoolClient) => Promise<T>, snapshot = false) {
   pool ??= new Pool({
-    connectionString: databaseUrl(),
+    ...databaseConfig(),
     max: 3,
     connectionTimeoutMillis: 4000,
     idleTimeoutMillis: 10000,

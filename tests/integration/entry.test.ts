@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { Pool, type PoolClient } from "pg";
 import type { Principal } from "@/server/auth/principal";
+import { databaseConfig } from "@/server/env";
 import { learnerA, learnerB, prepareTestDatabase, removeTestLearners } from "../fixtures/postgres";
 import { bootstrap, learningHome, saveActivity, saveAssessment, saveProfile, sessionDetails, startSession } from "@/server/learning/entry";
 
@@ -12,18 +13,32 @@ const epoch = '"0"';
 
 let owner: Pool | undefined;
 let runtime: Pool | undefined;
+let runtimeUrl: string;
+
+function useLoopbackDatabase(url: string) {
+  vi.stubEnv("APP_ORIGIN", undefined);
+  vi.stubEnv("DATABASE_CA_PEM", undefined);
+  vi.stubEnv("VERCEL", undefined);
+  vi.stubEnv("VERCEL_ENV", undefined);
+  vi.stubEnv("DATABASE_URL", url);
+}
 
 beforeAll(async () => {
   const db = await prepareTestDatabase();
   owner = db.owner;
-  process.env.DATABASE_URL = db.runtime;
-  runtime = new Pool({ connectionString: db.runtime, max: 1 });
+  runtimeUrl = db.runtime;
+  useLoopbackDatabase(runtimeUrl);
+  runtime = new Pool({ connectionString: runtimeUrl, max: 1 });
   await owner.query("DELETE FROM learngraph.learner_profile WHERE owner_id = ANY($1::uuid[])", [[learnerA, learnerB]]);
 });
 
 afterAll(async () => {
-  await runtime?.end();
-  if (owner) await removeTestLearners(owner);
+  try {
+    await runtime?.end();
+    if (owner) await removeTestLearners(owner);
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });
 
 async function context(client: PoolClient, subject: string, isAnonymous = false, otherSubject = subject) {
@@ -34,6 +49,21 @@ async function context(client: PoolClient, subject: string, isAnonymous = false,
 }
 
 describe("entry through native PostgreSQL", () => {
+  it("uses the loopback fixture despite inherited hosted database settings", async () => {
+    expect(databaseConfig().connectionString === runtimeUrl).toBe(true);
+
+    vi.stubEnv("APP_ORIGIN", "https://preview.example.test");
+    vi.stubEnv("DATABASE_CA_PEM", "synthetic conflicting PEM");
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("DATABASE_URL", "synthetic conflicting database URL");
+
+    useLoopbackDatabase(runtimeUrl);
+
+    expect(databaseConfig().connectionString === runtimeUrl).toBe(true);
+    expect(await bootstrap(first)).toMatchObject({ profile: null });
+  });
+
   it("starts without a profile, requires adult consent and returns the same saved preference", async () => {
     expect(await bootstrap(first)).toMatchObject({ profile: null, objectives: [{ slug }, { slug: "distributed-caching" }] });
     await expect(startSession(first, slug, epoch, randomUUID())).rejects.toMatchObject({ status: 403 });

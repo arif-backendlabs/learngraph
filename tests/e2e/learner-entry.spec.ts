@@ -4,7 +4,7 @@ import { once } from "node:events";
 import { resolve } from "node:path";
 import { expect, test } from "@playwright/test";
 import type { Pool } from "pg";
-import { learnerA, learnerB, prepareTestDatabase, removeTestLearners, testDatabase } from "../fixtures/postgres";
+import { learnerA, learnerB, prepareTestDatabase, removeTestLearners } from "../fixtures/postgres";
 import { startIssuer, testCookie } from "../fixtures/auth-issuer";
 
 const origin = "http://127.0.0.1:3100";
@@ -136,12 +136,10 @@ const checking = { objectiveSlug: "distributed-caching" };
 const soundReasoning = "There is no node at or above 90, so the walk restarts at 0 and reaches 10.";
 const transferReasoning = "Node 5 now owns the interval after 70 through 5, crossing zero.";
 
-async function restartableApp() {
-  const child = spawn(process.execPath, [".next/standalone/server.js"], {
+async function restartableApp(env = process.env) {
+  const child = spawn(process.execPath, ["tests/fixtures/start-browser-app.mjs", "3102"], {
     stdio: "ignore", windowsHide: true,
-    env: { ...process.env, APP_ORIGIN: restartOrigin, HOSTNAME: "127.0.0.1", PORT: "3102",
-      DATABASE_URL: testDatabase().runtime, SUPABASE_URL: "http://127.0.0.1:3101",
-      SUPABASE_PUBLISHABLE_KEY: "sb_publishable_fixture", LIVE_ALLOWED_SUBJECTS: [learnerA, learnerB].join(",") },
+    env,
   });
   await once(child, "spawn");
   const stop = async () => {
@@ -162,6 +160,28 @@ async function restartableApp() {
     throw error;
   }
 }
+
+test("both browser launch paths serve authenticated fixture requests", async ({ context }) => {
+  await context.addCookies([testCookie(learnerA)]);
+  const initial = await context.request.get("/api/v1/bootstrap");
+  expect(initial.status()).toBe(200);
+
+  const stop = await restartableApp({
+    ...process.env,
+    APP_ORIGIN: "https://preview.example.test",
+    DATABASE_URL: "invalid synthetic runtime URL",
+    DATABASE_CA_PEM: "synthetic conflicting PEM",
+    VERCEL: "1",
+    VERCEL_ENV: "preview",
+  });
+  try {
+    const restarted = await context.request.get(`${restartOrigin}/api/v1/bootstrap`);
+    expect(restarted.status()).toBe(200);
+    expect((await restarted.json()).data).toEqual((await initial.json()).data);
+  } finally {
+    await stop();
+  }
+});
 
 test("persists assessment evidence across a server restart and explains the skippable returning recommendation", async ({ page, context, browser }) => {
   const restartHeaders = { ...headers, Origin: restartOrigin };
