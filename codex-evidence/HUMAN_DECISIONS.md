@@ -68,4 +68,18 @@ In the UND-001 final approval message, the operator approved the Understand deli
 - The operator retained all seven functional requirements, the 13 deferred groups and the primary comparative evaluation. The hosted consistent hashing and distributed caching journey remains the first delivery priority. The accepted development-capacity risk stands and scope changes require direction.
 - The operator authorized the local commit `docs: complete LearnGraph architecture and system design`. Build authorization remains `PENDING_HUMAN_INPUT`. [Design completion record](stages/03-design/DES-001.md#final-human-approval-and-completion)
 
+## BLD-001 — 2026-11-29
+
+- The operator confirmed the approved Understand, Plan and Design commits and authorized BLD-001 application implementation, local initialization and project dependency installation. They retained the USD 20 provisional budget including the USD 5 OpenAI allocation and withheld authorization for provisioning, spending, paid inference and Vercel deployment.
+- The operator requested the implementation and evidence for human review. Completion, approval, commit, push and BLD-002 remain pending further direction. [Build authorization and task record](stages/04-build/BLD-001.md#original-prompt)
+- The operator reported provisioning the Sydney Supabase Free project and authorized secure connectivity checks and the two approved BLD-001 migrations for that target. They retained the human review checkpoint. [Managed verification](stages/04-build/BLD-001.md#managed-supabase-verification--2026-11-29)
+- The operator authorized enabling the restricted login with the newly supplied local credential and retained the administrator password. [Restricted runtime verification](stages/04-build/BLD-001.md#restricted-runtime-login-follow-up)
+- The operator reported reaching **Access pending** after GitHub sign-in and authorized adding their authenticated Supabase subject to the ignored local allowlist. [Identity and managed session isolation](stages/04-build/BLD-001.md#managed-github-identity-and-session-isolation)
+
+### BLD-001 final human approval — 2026-11-29
+
+- The operator approved BLD-001 after personally verifying GitHub authentication, approved learner access, the first Consistent hashing lesson and the reviewed hint.
+- The operator accepted managed database isolation across separate learner contexts and requires a browser isolation test with two separate real GitHub accounts before public release. That browser test remains outstanding.
+- The operator authorized one local commit with the message `feat: add private learner entry and first consistent hashing lesson`. A push and BLD-002 require separate authorization. [Final task record](stages/04-build/BLD-001.md#final-human-approval-and-completion)
+
 For later decisions, record the date, task ID, decision or feedback, source, supporting context and any follow-up. Use the [human review template](templates/HUMAN_REVIEW.md) for task reviews.

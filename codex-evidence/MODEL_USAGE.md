@@ -51,3 +51,14 @@ The operator selected Medium for structured project decomposition, prioritizatio
 - Independent runtime verification: `NOT_RECORDED`
 
 The operator specified High reasoning effort for the downstream consequences of architectural decisions, data modelling, security boundaries, learning algorithms and deployment constraints. [Design brief and task evidence](stages/03-design/DES-001.md)
+
+## BLD-001 — Private identity and first lesson entry
+
+- Task ID: `BLD-001`
+- Lifecycle stage: Build
+- Date: 2026-11-29
+- Actual model and reasoning effort, per operator report: GPT-6.2 Sol, Medium
+- Selection and metadata source: Human operator, BLD-001 brief
+- Independent runtime verification: `NOT_RECORDED`
+
+The operator selected Medium for a bounded implementation with approved architecture, requirements and acceptance criteria. [Build brief and task evidence](stages/04-build/BLD-001.md)

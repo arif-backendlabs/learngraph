@@ -1,0 +1,27 @@
+{
+  "catalogVersion": "catalog-v1",
+  "policyVersion": "learning-v1",
+  "objective": {
+    "slug": "consistent-hashing",
+    "title": "Consistent hashing",
+    "summary": "Learn how a hash ring assigns keys to nodes and why the ring helps when nodes change."
+  },
+  "concept": {
+    "slug": "hash",
+    "label": "Hash functions and positions",
+    "description": "Map keys and node tokens into the same bounded set of positions."
+  },
+  "step": 1,
+  "lesson": {
+    "title": "Place a key on the ring",
+    "summary": "Hash keys and node tokens into the same range. Treat those positions as a circle. A key goes to the first node at or clockwise from its position.",
+    "example": {
+      "introduction": "Take a ring numbered 0 through 99 with nodes at 10, 30 and 70. A key hashes to position 25.",
+      "steps": [
+        "Put the key at position 25. The node positions stay fixed.",
+        "Move clockwise toward higher positions. The first node you reach is 30, so it owns this key."
+      ]
+    },
+    "hint": "Scan for the first node at or above the key position. If you pass the last node, continue from the start of the ring."
+  }
+}

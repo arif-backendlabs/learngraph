@@ -21,6 +21,7 @@ PLN-001 · Human-approved backlog for future work. Estimates are focused solo ho
 - **Acceptance and tests.** Profile entry reaches the first activity. A second identity cannot read the first learner's session. Test new and returning identities, invalid identity and direct requests across profiles.
 - **Deliverables and commit.** Identity boundary and first route with tests. Commit the runnable lesson entry.
 - **Codex reasoning.** Medium for identity integration and route boundaries.
+- **Status.** Completed and human-approved on 2026-11-29. A browser check with two separate real GitHub accounts remains mandatory before public release. [BLD-001 final approval and validation](../codex-evidence/stages/04-build/BLD-001.md#final-human-approval-and-completion)
 
 ### BLD-002 — Persist a response and resume in caching
 
@@ -30,6 +31,7 @@ PLN-001 · Human-approved backlog for future work. Estimates are focused solo ho
 - **Acceptance and tests.** Close and restart the learning session. Read the same evidence under the same account, obtain the expected action for uncertain and sufficient fixtures, and verify one completed attempt after a retry. Test persistence, identity scope and the browser journey. Follow with the protected preview and smoke checkpoint budgeted in DEP-001.
 - **Deliverables and commit.** Evidence write/read and returning recommendation. Commit the working two-session slice.
 - **Codex reasoning.** High for durable writes, retries and agreement between the displayed reason and stored history.
+- **Status.** BLD-001 prerequisite satisfied. Awaiting separate operator authorization to start.
 
 ### BLD-003 — Complete concept status and recommendation policy
 
@@ -129,6 +131,7 @@ PLN-001 · Human-approved backlog for future work. Estimates are focused solo ho
 - **Acceptance and tests.** Smoke the protected preview for identity, lesson and assessment, durable evidence in a separate session, prerequisite recommendation and traceable reason. Record actual effort and update the estimate. The final reachable URL serves the representative journey. Smoke both modes, including reload, isolated evidence and live provider health. Record the release reference, observed results and a recovery or rollback path.
 - **Deliverables and commit.** Record preview access and smoke results with Build evidence. Record the final URL, run instructions and results with Deploy evidence. Commit each approved checkpoint as appropriate.
 - **Codex reasoning.** Medium for documented deployment and environment troubleshooting.
+- **Public release gate from BLD-001.** Use two separate real GitHub accounts in independent browser contexts. Create a private session under the first account and verify the second cannot open its classroom URL or read its session through the API. Record observed results and resolve any failure before public release. [Accepted BLD-001 limitation](../codex-evidence/stages/04-build/BLD-001.md#final-human-approval-and-completion)
 
 ### AUT-001 — Automate repeatable checks
 
