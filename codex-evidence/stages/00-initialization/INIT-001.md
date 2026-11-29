@@ -75,8 +75,10 @@ Initialize the LearnGraph repository documentation and the competition evidence 
 
 ## Human review status
 
-- Review and commit approval: `PENDING_HUMAN_INPUT`
-- Human review feedback: `NOT_RECORDED`
+- Review status: Approved on 2026-11-29 by the human operator in the chat follow-up to the UND-001 preflight.
+- Approved scope includes the repository documentation structure, `AGENTS.md`, the Codex Evidence Pack structure, evidence recording templates and the initial product context as a hypothesis.
+- At the time of approval, the proposed stack, final MVP scope, target audience and official lifecycle stage names were still subject to further review.
+- The operator authorized a local initialization commit if the approved initialization changes were still uncommitted and authorized the start of UND-001. [Initialization decision](../../HUMAN_DECISIONS.md#init-001--2026-11-29)
 
 ## Remaining limitations
 
@@ -85,8 +87,7 @@ Initialize the LearnGraph repository documentation and the competition evidence 
 
 ## Git reference
 
-- Commit or pull request: `NOT_RECORDED`
-- Suggested commit message: `docs: initialize LearnGraph competition documentation and evidence`
+- Initialization commit: `419a31ffb4010e7f4860c54811c40756dded2556` (`Repo Structuring`). It was already present when the approval was recorded.
 
 ## Original prompt
 
