@@ -127,6 +127,7 @@ PLN-001 · Human-approved backlog for future work. Estimates are focused solo ho
 
 - **Objective and scope.** Two checkpoints use the same hosting path where feasible. First deploy the protected thin slice during authorized Build work and verify the returning-learner journey. After review, release the full candidate and verify private persistence, the live path, cost controls, mode labelling and the disconnected runnable entry.
 - **Dependencies and estimate.** 3–5 h total. Allow 1–2 h for the protected preview after BLD-002 with approved hosting, credentials and operator authorization. Allow 2–3 h for final release after REV-001 and Deploy authorization. Record actual time at both checkpoints.
+- **Next checkpoint.** The early protected preview is the next backlog task after UX-001A finalization. BLD-001 and BLD-002 are complete. The updated schedule allocates 3 h including setup. Deployment and any provider actions require separate authorization. [Preview preparation](../codex-evidence/stages/03-design/UX-001A.md#protected-hosted-preview-preparation)
 - **Out of scope.** Multi-region deployment and production-scale reliability.
 - **Acceptance and tests.** Smoke the protected preview for identity, lesson and assessment, durable evidence in a separate session, prerequisite recommendation and traceable reason. Record actual effort and update the estimate. The final reachable URL serves the representative journey. Smoke both modes, including reload, isolated evidence and live provider health. Record the release reference, observed results and a recovery or rollback path.
 - **Deliverables and commit.** Record preview access and smoke results with Build evidence. Record the final URL, run instructions and results with Deploy evidence. Commit each approved checkpoint as appropriate.
@@ -151,6 +152,14 @@ PLN-001 · Human-approved backlog for future work. Estimates are focused solo ho
 - **Acceptance and tests.** Verify public access as a reviewer would, follow the quickstart, reconcile stage records and known limitations, and check material against official instructions when confirmed.
 - **Deliverables and commit.** Submission checklist, reviewer instructions and final references. Commit the approved submission documentation.
 - **Codex reasoning.** Low for factual checklist and link reconciliation.
+
+## Conditional post-preview visual refresh
+
+### UX-001A–F — Ocean of Knowledge visual experience
+
+- **Status.** UX-001A documentation approved on 2026-11-29. UX-001B–F implementation requires separate authorization. Preserve all approved functional requirements and their dependencies. [Operator decision](../codex-evidence/HUMAN_DECISIONS.md#ux-001a-final-human-approval-and-capacity-revision--2026-11-29)
+- **Placement and estimate.** Candidate immediately after the protected DEP-001 checkpoint, with an 8 h ceiling and a 4 h fallback. Use 4 h in the current forecast. Reassess after observing the preview, confirming original assets supplied by the operator and protecting P0 plus contingency. Full B–F remains 12–20 h for future enhancement.
+- **Scope.** Original Neri, the illustrated ocean hero and lightweight CSS motion, shared tokens, existing objective selection and lesson surfaces, and clear resume and continuation. Include responsive, accessibility and reduced-motion checks and functional and security regression coverage. Feature-owned states follow their existing Build tasks. [Approved visual design](OCEAN_OF_KNOWLEDGE_UX_DESIGN.md) · [Capacity and checkpoints](DELIVERY_TIMELINE.md#active-execution-forecast--november-29-2026)
 
 ## P1 · Usability improvement
 

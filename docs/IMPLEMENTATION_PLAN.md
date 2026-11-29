@@ -11,7 +11,9 @@ PLN-001 · Human-approved plan. The approved Understand scope is the baseline. E
 
 ## Timeboxed planning
 
-The confirmed capacity is 10 focused hours per week. Treat December 25, 2026 in Asia/Kolkata as provisional and USD 20 as the combined infrastructure and API ceiling. Evaluate eligible free tiers. Plan from measured human effort without a preassigned Codex productivity gain.
+The operator raised confirmed capacity to **20 focused hours per week** at UX-001A approval. The provisional December 25, 2026 cutoff in Asia/Kolkata implies about 74.3 gross hours from November 29. Keep the USD 20 combined infrastructure and API ceiling. Reforecast at the hosted preview using actual focused human hours where recorded and track Codex wall time separately. [Active execution forecast](DELIVERY_TIMELINE.md#active-execution-forecast--november-29-2026)
+
+After the protected hosted preview passes, consider a timeboxed Ocean of Knowledge refresh immediately. Start from the 4 h fallback forecast. Increase to a maximum of 8 h only if the core estimates, contingency, supplied assets and separate authorization support it. Complete policy, teaching/remediation and the graph/history branch alongside the live AI branch before completing the disconnected demo and onboarding. Freeze the evaluation and complete functional acceptance before scoring all 36 runs. Review, final deployment, verified automation and submission follow in order. [Approved dependencies](TASK_DEPENDENCIES.md) · [UX decision](../codex-evidence/HUMAN_DECISIONS.md#ux-001a-final-human-approval-and-capacity-revision--2026-11-29)
 
 At architecture approval, hosted slice, core learning experience, AI integration, functional acceptance and deployment, record actual effort and evidence, forecast remaining work and available hours, and revisit risks, dates and any requested changes. At a missed target, preserve the evidence and rebase. Seek human approval for an explicit change to acceptance, the evaluation commitment or submission scope. [Timeboxes, scenarios and checkpoints](DELIVERY_TIMELINE.md)
 
@@ -56,4 +58,4 @@ Additional teaching formats, technical, university and academic subjects, unrest
 
 ## Open delivery inputs
 
-The workshop date, official cutoff time, availability above 10 h/week and provider cost and eligibility remain open. The operator accepted the capacity gap as a delivery risk and retained the full approved scope. Design awaits separate authorization. [Timeline](DELIVERY_TIMELINE.md) · [Risk register](RISK_REGISTER.md)
+The workshop date, official cutoff time, daily availability, provider eligibility and account readiness remain open. The revised runway supports the low end of the forecast. The upper estimates still exceed capacity. The full approved scope remains active. [Timeline](DELIVERY_TIMELINE.md) · [Risk register](RISK_REGISTER.md)

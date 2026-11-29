@@ -1,6 +1,37 @@
 # LearnGraph delivery timeline
 
-PLN-001 · Human-approved timeboxed plan. Dates below are in Asia/Kolkata. Stage transitions still require explicit direction.
+PLN-001 with the UX-001A capacity revision. Dates are in Asia/Kolkata. Stage transitions require explicit direction.
+
+## Active execution forecast — November 29, 2026
+
+- The operator confirmed **20 focused h/week**. November 29 to provisional December 25 is 26 days, giving **74.3 h gross** at an even rate. The December 23 internal submission-preparation target is 24 days away, giving **68.6 h**. For planning, the four execution blocks below use 74 h rounded. The official cutoff time, workshop date, daily calendar and blackout dates remain unconfirmed. Recalculate from actual available blocks and the organizer's cutoff when confirmed. [Operator decision](../codex-evidence/HUMAN_DECISIONS.md#ux-001a-final-human-approval-and-capacity-revision--2026-11-29)
+- Credit **DES-001, BLD-001 and BLD-002** as completed from their approvals and commits. The remaining P0 backlog is **52–86 h** including both DEP-001 checkpoints. The previous contingency estimate is **9–14 h**, giving **61–100 h** buffered, **65–104 h** with 4 h UX or **69–108 h** with 8 h UX. At 74.3 h, the 8 h option has only about **5 h** of headroom above the buffered floor. P0 alone exceeds capacity near the upper estimate. Prior managed checks were against local or managed-backed loopback runs. The protected hosted preview remains open. Reported Codex wall-clock intervals for BLD-001 and BLD-002 were 25m 27s and 28m 43s, respectively. Those source intervals exclude follow-up work and focused human effort is `NOT_RECORDED`. [Build evidence](../codex-evidence/stages/04-build/BLD-001.md) · [BLD-002 evidence](../codex-evidence/stages/04-build/BLD-002.md)
+
+### Allocation review
+
+The operator's proposed allocations total 74 h. This forecast uses **3 / 4 / 17 / 17 / 8 / 6 / 3 / 5 / 2 / 9 h** in the groups below. These are working allocations near the backlog floor. The 8 h visual option raises this working plan to **78 h**. Use it only if actual results and remaining forecasts free four hours while protecting P0 and reserve. [Backlog estimates](IMPLEMENTATION_BACKLOG.md)
+
+- **Protected preview, 3 h from 6 h proposed.** DEP-001 budgets 1–2 h for execution with approved hosting and credentials. Allow extra setup time. Use the shared reserve if account eligibility, OAuth or connectivity blocks the checkpoint and reforecast before continuing.
+- **Visual refresh, 4 h from 8 h proposed.** Slot immediately after a passing hosted preview. Use the operator-supplied art when available and protect the functional, responsive, accessibility, reduced-motion and security regression checks. Keep the 8 h ceiling as a checkpoint option and the full 12–20 h scope for later. [Visual proposal](OCEAN_OF_KNOWLEDGE_UX_DESIGN.md)
+- **Policy, teaching/remediation and graph/history, 17 h from 12 h proposed.** BLD-003–005 require 15–23 h together. The 12 h proposal undershoots the low estimate. The text-first graph, compact history controls and reviewed exercise set are the approved bounded implementation.
+- **Live AI, disconnected demo and objective completion, 17 h from 10 h proposed for AI alone.** BLD-006 fits within 10 h in isolation. BLD-007 and BLD-008 also need capacity before acceptance. The group is 15–25 h and includes both modes, bounded goal matching and path personalization.
+- **Comparative evaluation, 8 h from 10 h proposed, and testing/security, 6 h from 8 h proposed.** TST-002/003 total 7–12 h and TST-001 takes 5–8 h. Prepare the six fixtures and freeze the protocol before execution. Complete TST-001 before running all 36 primary comparisons. Keep provider budget, token accounting, timings, paired retry rules and thresholds. If rehearsals or failures consume the allowance, use reserve and move the milestone.
+- **Review, 3 h from 4 h proposed.** Use REV-001's 3–5 h for privacy, provider recovery, correctness, evidence and the owner release decision. Treat optimization as defect- or measurement-driven within this box.
+- **Final deployment and automation, 5 h from 4 h proposed.** The final DEP-001 checkpoint plus AUT-001 total 4–7 h. Four hours is the floor. Include hosted and disconnected smoke, the real two-account GitHub browser isolation and observed live token refresh before public release, and observed automation runs.
+- **Submission and evidence, 2 h from 4 h proposed, plus 9 h reserve from 8 h proposed.** Use the SUB-001 floor only if evidence is captured as each task runs. Keep reserve for defects, provider or usage-limit interruptions and near-cutoff recovery. Record evidence when work is completed and reforecast any box that reaches its limit.
+
+### Weekly checkpoints and critical path
+
+1. **Nov 29–Dec 5 · 20 h.** Allow 3 h for the protected DEP-001 preview, 4 h for UX if authorized and ready, and 13 h for BLD-003–005. Use the preview result, actual time and asset readiness to choose the UX scope. A blocked preview leaves UX on hold pending an operator decision.
+2. **Dec 6–12 · 20 h.** Finish the remaining 4 h of core work. Use about 16 h for BLD-006–008. Work through BLD-005 and BLD-006 prerequisites before converging at BLD-007. Freeze evaluation inputs before the scored execution and move preparation earlier if provider access stalls and authorization permits.
+3. **Dec 13–19 · 20 h.** Allow 1 h for remaining modes/objectives work, 6 h for TST-001, 8 h for TST-002/003, 3 h for REV-001 and up to 2 h for final DEP-001 only after review. The 8 h includes freeze and execution. Testing and freeze both precede the scoring runs. This block depends on timely stage approvals, both modes and usable provider access.
+4. **Dec 20–25 · about 14 h.** Allow 3 h for the remaining DEP-001/AUT-001 work, 2 h for SUB-001 by the Dec 23 target and 9 h contingency. Hold about 3 h of reserve before Dec 23 and the remaining roughly 6 h toward Dec 24–25, subject to the cutoff. Schedule the real accounts and token-expiry observation early enough to complete both gates before public release.
+
+The critical sequence is the protected preview, BLD-003/004, BLD-005 and BLD-006, then BLD-007/008, TST-001 and the TST-002 freeze before TST-003, REV-001, the final DEP-001 checkpoint, AUT-001 and SUB-001. The graph/history branch and live AI branch converge at BLD-007. A solo operator must budget both branches. The proposed UX slot is an execution priority with an independent scope gate. FR-01–07, both modes, the complete comparison and release gates stay active. If the forecast exceeds available hours, take the smaller visual scope first, reforecast the affected obligation and seek explicit direction for any further schedule or scope change. [Approved dependency graph](TASK_DEPENDENCIES.md)
+
+## Original PLN-001 baseline
+
+The sections through Delivery scenarios below retain the original Plan assumptions for comparison. The active forecast above governs current scheduling. The checkpoint rules still apply.
 
 ## Calendar, estimates and capacity
 

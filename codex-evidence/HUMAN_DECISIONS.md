@@ -93,4 +93,15 @@ In the UND-001 final approval message, the operator approved the Understand deli
 - The operator asked to preserve the resume-link report, investigation, fix and regression as human feedback evidence. They also confirmed the usage-limit interruption and asked that finalization keep managed verification separate from observed browser behavior. Real two-account GitHub browser isolation and live token refresh remain mandatory before public release. [Final task record](stages/04-build/BLD-002.md#final-human-approval-and-completion)
 - The operator authorized one local commit with the subject `feat: persist learning evidence and enable cross-session prerequisite recommendations`. A push requires separate authorization. The operator proposed UX-001, **Ocean of Knowledge Experience**, and reserved separate design and implementation approvals for that task.
 
+## UX-001A design authorization — 2026-11-29
+
+- The operator confirmed BLD-001 and BLD-002 were approved and committed, and explicitly authorized the design phase of UX-001. The brief set the Ocean of Knowledge direction, the approved functional boundaries and the competition capacity review. The operator selected GPT-6.2 Sol with High reasoning effort. [Original brief](stages/03-design/UX-001A.md#original-prompt)
+- This was the authorization to draft the design. [Design record](stages/03-design/UX-001A.md)
+
+### UX-001A final human approval and capacity revision — 2026-11-29
+
+- The operator approved Ocean of Knowledge, including Neri, the sailing boat, knowledge islands, glowing crystals, bright colours and a quieter classroom. They confirmed **20 focused h/week**, up from 10, and retained December 25 as provisional. [Approved design](../docs/OCEAN_OF_KNOWLEDGE_UX_DESIGN.md)
+- The operator prioritized the protected hosted preview, then a visual refresh subject to dependency and capacity review. They set an initial **8 h maximum** with a **4 h fallback** and will provide original AI-generated illustrations separately. The full UX-001B–F design stays available for future enhancement. All approved functional requirements, the full primary comparison and both mandatory release gates remain in scope. [Revised timeline](../docs/DELIVERY_TIMELINE.md#active-execution-forecast--november-29-2026)
+- The operator authorized only the local documentation commit `docs: approve Ocean of Knowledge design and revise execution capacity`. Starting implementation or deployment, purchasing services, paid AI calls and pushing require separate authorization. [Final task record](stages/03-design/UX-001A.md#human-review-status)
+
 For later decisions, record the date, task ID, decision or feedback, source, supporting context and any follow-up. Use the [human review template](templates/HUMAN_REVIEW.md) for task reviews.

@@ -75,3 +75,16 @@ The operator selected Medium for a bounded implementation with approved architec
 The operator selected High for persistence, deterministic recommendations, cross-session state, transactions, idempotency and learner isolation. [Build brief and task evidence](stages/04-build/BLD-002.md)
 
 The task also covered managed verification, resumption after a reported usage-limit interruption, the resume-link correction, and approved finalization. Separate model or reasoning selections and independent runtime metadata for those follow-ups are `NOT_RECORDED`. [Final task evidence](stages/04-build/BLD-002.md#final-human-approval-and-completion)
+
+## UX-001A — Ocean of Knowledge Visual Experience Design
+
+- Task ID: `UX-001A`
+- Lifecycle stage: Design, bounded visual proposal during Build
+- Date: 2026-11-29
+- Actual model and reasoning effort, per operator report: GPT-6.2 Sol, High
+- Selection and metadata source: Human operator, UX-001A brief
+- Independent runtime verification: `NOT_RECORDED`
+
+The work reconciled visual design, accessibility, the existing learning and session behavior, and the approved delivery plan. The operator's rationale for the model and effort selection is `NOT_RECORDED`. [Design brief and task evidence](stages/03-design/UX-001A.md)
+
+Finalization recorded the operator's design approval and revised capacity. A separate model or effort selection for this follow-up and independent runtime metadata are `NOT_RECORDED`. [Approval and capacity decision](HUMAN_DECISIONS.md#ux-001a-final-human-approval-and-capacity-revision--2026-11-29)
