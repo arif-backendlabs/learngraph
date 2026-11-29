@@ -62,3 +62,16 @@ The operator specified High reasoning effort for the downstream consequences of 
 - Independent runtime verification: `NOT_RECORDED`
 
 The operator selected Medium for a bounded implementation with approved architecture, requirements and acceptance criteria. [Build brief and task evidence](stages/04-build/BLD-001.md)
+
+## BLD-002 — Persist a response and resume in caching
+
+- Task ID: `BLD-002`
+- Lifecycle stage: Build
+- Date: 2026-11-29
+- Actual model and reasoning effort, per operator report: GPT-6.2 Sol, High
+- Selection and metadata source: Human operator, BLD-002 brief
+- Independent runtime verification: `NOT_RECORDED`
+
+The operator selected High for persistence, deterministic recommendations, cross-session state, transactions, idempotency and learner isolation. [Build brief and task evidence](stages/04-build/BLD-002.md)
+
+The task also covered managed verification, resumption after a reported usage-limit interruption, the resume-link correction, and approved finalization. Separate model or reasoning selections and independent runtime metadata for those follow-ups are `NOT_RECORDED`. [Final task evidence](stages/04-build/BLD-002.md#final-human-approval-and-completion)

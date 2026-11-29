@@ -1,0 +1,35 @@
+{
+  "catalogVersion": "catalog-v2",
+  "objective": {
+    "slug": "distributed-caching",
+    "title": "Distributed caching",
+    "summary": "Predict how consistent hashing changes key routing when a cache node joins."
+  },
+  "concepts": [
+    { "slug": "cache-change", "label": "Cache-node addition or removal", "description": "Predict changes to cache routing when a node joins or leaves." },
+    { "slug": "cache-assignment", "label": "Cache-node assignment", "description": "Route a key to its owner on the configured cache ring." },
+    { "slug": "ownership", "label": "Key ownership", "description": "Identify the clockwise interval owned by a token." },
+    { "slug": "traversal", "label": "Clockwise ring traversal", "description": "Find the first token clockwise from the key." },
+    { "slug": "wraparound", "label": "Wraparound", "description": "Continue past the end of the ring from its beginning." }
+  ],
+  "path": ["cache-change", "cache-assignment", "ownership", "traversal", "wraparound"],
+  "rationales": [
+    "To predict what changes, first determine how keys are assigned to cache nodes.",
+    "A cache client using consistent hashing routes a key to the token that owns it.",
+    "An owner is the first token reached clockwise from a key.",
+    "Clockwise traversal can cross zero before it finds the next token."
+  ],
+  "step": 1,
+  "lesson": {
+    "title": "Route keys after a cache node joins",
+    "summary": "When a new node joins a cache ring, it takes ownership of the keys just after its predecessor through its own position. Other keys keep their owners when the old tokens stay fixed.",
+    "example": {
+      "introduction": "A ring runs from 0 through 99 with cache nodes at 15, 45 and 75. A new node joins at 35.",
+      "steps": [
+        "The predecessor of 35 is 15. Node 35 takes the positions after 15 through 35 from node 45.",
+        "Key 28 now routes to 35. Key 42 still routes to 45. A change in routing can cause a cache miss."
+      ]
+    },
+    "hint": "Locate the new node and its immediate predecessor. Follow the ring clockwise between them."
+  }
+}

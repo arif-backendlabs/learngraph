@@ -60,16 +60,23 @@ export async function jsonInput<T>(request: Request, schema: z.ZodType<T>) {
   return parsed.data;
 }
 
-export const sessionId = z.uuid();
+export const sessionId = z.uuid().transform((value) => value.toLowerCase());
+
+export async function requestSessionId(context: { params: Promise<{ id: string }> }) {
+  const parsed = sessionId.safeParse((await context.params).id);
+  if (!parsed.success) throw new Problem(400, "INVALID_SESSION_ID", "The learning session ID is invalid.");
+  return parsed.data;
+}
 
 export function startHeaders(request: Request) {
   const historyVersion = request.headers.get("if-match");
   const key = request.headers.get("idempotency-key");
-  if (!historyVersion || !key) throw new Problem(428, "PRECONDITION_REQUIRED", "Reload the page to start a session.");
-  if (!/^"(0|[1-9]\d{0,18})"$/.test(historyVersion) || !sessionId.safeParse(key).success) {
+  if (!historyVersion || !key) throw new Problem(428, "PRECONDITION_REQUIRED", "Reload the page before trying again.");
+  const parsed = sessionId.safeParse(key);
+  if (!/^"(0|[1-9]\d{0,18})"$/.test(historyVersion) || !parsed.success) {
     throw new Problem(400, "INVALID_PRECONDITION", "The session request contains an invalid version or key.");
   }
-  return { historyVersion, key };
+  return { historyVersion, key: parsed.data };
 }
 
 export async function api<T>(operation: string, run: () => Promise<{ data: T; status?: number }>) {

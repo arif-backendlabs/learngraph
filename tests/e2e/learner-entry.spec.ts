@@ -1,8 +1,10 @@
+import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
+import { once } from "node:events";
 import { resolve } from "node:path";
 import { expect, test } from "@playwright/test";
 import type { Pool } from "pg";
-import { learnerA, learnerB, prepareTestDatabase, removeTestLearners } from "../fixtures/postgres";
+import { learnerA, learnerB, prepareTestDatabase, removeTestLearners, testDatabase } from "../fixtures/postgres";
 import { startIssuer, testCookie } from "../fixtures/auth-issuer";
 
 const origin = "http://127.0.0.1:3100";
@@ -127,4 +129,183 @@ test("rejects unauthenticated, invalid and unapproved sessions and validates dir
   })).status()).toBe(409);
   await page.goto("/auth/callback?code=unknown&next=https://another.example");
   await expect(page.getByText("Sign-in didn’t finish. Try again with GitHub.")).toBeVisible();
+});
+
+const restartOrigin = "http://127.0.0.1:3102";
+const checking = { objectiveSlug: "distributed-caching" };
+const soundReasoning = "There is no node at or above 90, so the walk restarts at 0 and reaches 10.";
+const transferReasoning = "Node 5 now owns the interval after 70 through 5, crossing zero.";
+
+async function restartableApp() {
+  const child = spawn(process.execPath, [".next/standalone/server.js"], {
+    stdio: "ignore", windowsHide: true,
+    env: { ...process.env, APP_ORIGIN: restartOrigin, HOSTNAME: "127.0.0.1", PORT: "3102",
+      DATABASE_URL: testDatabase().runtime, SUPABASE_URL: "http://127.0.0.1:3101",
+      SUPABASE_PUBLISHABLE_KEY: "sb_publishable_fixture", LIVE_ALLOWED_SUBJECTS: [learnerA, learnerB].join(",") },
+  });
+  await once(child, "spawn");
+  const stop = async () => {
+    if (child.exitCode !== null || child.signalCode !== null) return;
+    const exited = once(child, "exit");
+    child.kill();
+    await exited;
+  };
+  try {
+    await expect.poll(async () => {
+      if (child.exitCode !== null) return "exited";
+      const response = await fetch(`${restartOrigin}/api/v1/bootstrap`, { signal: AbortSignal.timeout(750) }).catch(() => null);
+      return response?.status;
+    }, { timeout: 10000 }).toBe(401);
+    return stop;
+  } catch (error) {
+    await stop();
+    throw error;
+  }
+}
+
+test("persists assessment evidence across a server restart and explains the skippable returning recommendation", async ({ page, context, browser }) => {
+  const restartHeaders = { ...headers, Origin: restartOrigin };
+  const capture = process.env.BLD002_CAPTURE_SCREENSHOTS === "1";
+  let stopApp = await restartableApp();
+  try {
+    await context.addCookies([testCookie(learnerA)]);
+    await page.goto(`${restartOrigin}/learn`);
+    await page.getByRole("radio", { name: /Consistent hashing/ }).check();
+    await page.getByRole("button", { name: "Start session" }).click();
+    await page.getByRole("button", { name: "Try the assessment" }).click();
+    await expect(page.getByRole("heading", { name: "Wraparound assessment" })).toBeFocused();
+    const first = new URL(page.url()).pathname;
+    const firstApi = first.replace("/learn/", "/api/v1/");
+    const before = await page.request.get(`${restartOrigin}${firstApi}`);
+    const preSubmission = await before.json();
+    const input = { revision: preSubmission.data.session.revision, questionId: preSubmission.data.question.id, result: "10", reasoning: "" };
+    expect(preSubmission.data.feedback).toBeUndefined();
+    expect(preSubmission.data.evidence).toEqual([]);
+    expect(JSON.stringify(preSubmission)).not.toMatch(/reviewedSolution|answerKey|Node 10 owns the key/);
+    expect(await page.content()).not.toContain("Node 10 owns the key");
+    const assessment = `${restartOrigin}${firstApi}/assessments`;
+    const valid = { ...restartHeaders, "Idempotency-Key": randomUUID() };
+    expect((await page.request.post(assessment, { headers: valid, data: { ...input, ownerId: learnerB } })).status()).toBe(400);
+    expect((await page.request.post(assessment, { headers: valid, data: { ...input, questionId: "invalid" } })).status()).toBe(400);
+    expect((await page.request.post(assessment, { headers: { ...valid, Origin: "https://third-party.invalid" }, data: input })).status()).toBe(403);
+    expect((await page.request.post(assessment, { headers: restartHeaders, data: input })).status()).toBe(428);
+
+    await page.getByLabel("Your answer").fill("10");
+    await page.getByRole("button", { name: "Submit response" }).click();
+    await expect(page.getByRole("heading", { name: "Assessment feedback" })).toBeFocused();
+    await expect(page.getByText("The answer leaves the wraparound step unexplained.", { exact: false })).toBeVisible();
+    await expect(page.getByText("Node 10 owns the key.", { exact: false })).toBeVisible();
+    const saved = (await (await page.request.get(`${restartOrigin}${firstApi}`)).json()).data;
+    expect(saved.feedback.evidenceIds).toHaveLength(1);
+    if (capture) await page.screenshot({ path: resolve("codex-evidence/screenshots/BLD-002-feedback.png"), fullPage: true });
+    await page.getByRole("button", { name: "End session" }).click();
+    await expect(page.getByRole("heading", { name: "Choose what to learn" })).toBeVisible();
+
+    await stopApp();
+    stopApp = await restartableApp();
+    await page.reload();
+    await page.getByRole("radio", { name: /Distributed caching/ }).check();
+    await page.getByRole("button", { name: "Start session" }).click();
+    await expect(page.getByRole("heading", { name: "Check wraparound before caching" })).toBeVisible();
+    expect(new URL(page.url()).pathname).not.toBe(first);
+    const decision = await page.request.get(page.url().replace("/learn/", "/api/v1/"));
+    expect(decision.headers()["cache-control"]).toBe("private, no-store");
+    expect((await decision.json()).data).toMatchObject({
+      session: { nextActivity: { reasonCode: "relevant-insufficient", evidenceIds: saved.feedback.evidenceIds } },
+      evidence: saved.evidence,
+    });
+    await page.getByText("View saved assessment", { exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByText("No explanation submitted")).toBeVisible();
+    await expect(page.locator("time")).toHaveAttribute("datetime", /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z$/);
+    await expect(page.getByText("Cache-node assignment → Key ownership → Clockwise ring traversal → Wraparound", { exact: false })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Open source session" })).toHaveAttribute("href", first);
+    if (capture) await page.screenshot({ path: resolve("codex-evidence/screenshots/BLD-002-caching-recommendation.png"), fullPage: true });
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.getByRole("button", { name: "Continue to caching" }).click();
+    await expect(page.getByRole("heading", { name: "Route keys after a cache node joins" })).toBeFocused();
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Try the wraparound check" })).toHaveCount(0);
+
+    const other = await browser.newContext();
+    try {
+      expect((await other.request.post(assessment, { headers: valid, data: input })).status()).toBe(401);
+      await other.addCookies([testCookie(learnerB)]);
+      await other.request.put(`${restartOrigin}/api/v1/profile`, { headers: restartHeaders, data: { adultAcknowledged: true, preference: "direct" } });
+      expect((await other.request.get(`${restartOrigin}${firstApi}`)).status()).toBe(404);
+      expect((await other.request.post(assessment, { headers: valid, data: input })).status()).toBe(404);
+      const independent = await other.request.post(`${restartOrigin}/api/v1/sessions`, { headers: valid, data: checking });
+      expect(independent.status()).toBe(201);
+      expect((await independent.json()).data.nextActivity).toMatchObject({ reasonCode: "relevant-unassessed", evidenceIds: [] });
+    } finally {
+      await other.close();
+    }
+  } finally {
+    await stopApp();
+  }
+});
+
+test("resumes the same private verification and later enters caching with sufficient evidence", async ({ page, context, browser }) => {
+  await context.addCookies([testCookie(learnerA)]);
+  expect((await page.request.put("/api/v1/profile", { headers, data: { adultAcknowledged: true, preference: "guided" } })).status()).toBe(200);
+  await page.goto("/learn");
+  await page.getByRole("radio", { name: /Consistent hashing/ }).check();
+  await page.getByRole("button", { name: "Start session" }).click();
+  await page.getByRole("button", { name: "Try the assessment" }).click();
+  await page.getByLabel("Your answer").fill("10");
+  await page.getByLabel("How did you work it out?").fill(soundReasoning);
+  await page.getByRole("button", { name: "Submit response" }).click();
+  await expect(page.getByText("Your explanation supports the wraparound step.", { exact: false })).toBeVisible();
+  await page.getByRole("button", { name: "End session" }).click();
+
+  await page.getByRole("radio", { name: /Distributed caching/ }).check();
+  await page.getByRole("button", { name: "Start session" }).click();
+  await page.getByRole("button", { name: "Try the wraparound check" }).click();
+  await expect(page.getByRole("heading", { name: "Wraparound verification" })).toBeFocused();
+  const verification = new URL(page.url()).pathname;
+  const verificationApi = verification.replace("/learn/", "/api/v1/");
+  const issued = (await (await page.request.get(verificationApi)).json()).data.question;
+  await page.getByRole("link", { name: "All objectives" }).click();
+  const resume = page.getByRole("link", { name: "Resume wraparound verification" });
+  await expect(resume).toHaveAttribute("href", verification);
+
+  const other = await browser.newContext({ baseURL: origin });
+  try {
+    await other.addCookies([testCookie(learnerB)]);
+    expect((await other.request.put("/api/v1/profile", { headers, data: { adultAcknowledged: true, preference: "direct" } })).status()).toBe(200);
+    const otherPage = await other.newPage();
+    await otherPage.goto("/learn");
+    await expect(otherPage.getByRole("link", { name: "Resume wraparound verification" })).toHaveCount(0);
+    expect((await other.request.get(verificationApi)).status()).toBe(404);
+    await otherPage.getByRole("radio", { name: /Distributed caching/ }).check();
+    await otherPage.getByRole("button", { name: "Start session" }).click();
+    await otherPage.getByRole("button", { name: "Try the wraparound check" }).click();
+    await expect(otherPage.getByRole("heading", { name: "Wraparound verification" })).toBeVisible();
+    await otherPage.getByRole("button", { name: "End session" }).click();
+    await expect(otherPage.getByRole("heading", { name: "Choose what to learn" })).toBeVisible();
+    await expect(otherPage.getByRole("link", { name: "Resume wraparound verification" })).toHaveCount(0);
+  } finally { await other.close(); }
+
+  await resume.click();
+  await expect(page.getByRole("heading", { name: "Wraparound verification" })).toBeVisible();
+  expect(new URL(page.url()).pathname).toBe(verification);
+  expect((await (await page.request.get(verificationApi)).json()).data.question).toEqual(issued);
+  await expect(page.getByText("Keys 0, 5 and 90 move", { exact: false })).toHaveCount(0);
+  await page.getByLabel("Your answer").fill("0, 5, 90");
+  await page.getByLabel("How did you work it out?").fill(transferReasoning);
+  await page.getByRole("button", { name: "Submit response" }).click();
+  await expect(page.getByText("Keys 0, 5 and 90 move", { exact: false })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Try the wraparound check" })).toHaveCount(0);
+  await page.getByRole("button", { name: "End session" }).click();
+  await expect(page.getByRole("heading", { name: "Choose what to learn" })).toBeVisible();
+  await expect(resume).toHaveCount(0);
+
+  await page.getByRole("radio", { name: /Distributed caching/ }).check();
+  await page.getByRole("button", { name: "Start session" }).click();
+  await expect(page.getByRole("heading", { name: "Route keys after a cache node joins" })).toBeVisible();
+  await expect(page.getByText("Two recent, unaided responses", { exact: false })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Try the wraparound check" })).toHaveCount(0);
+  await page.getByText("View saved assessments", { exact: true }).click();
+  await expect(page.getByRole("link", { name: "Open source session" })).toHaveCount(2);
 });

@@ -5,6 +5,7 @@
 - [PLN-001 — Plan the LearnGraph implementation](stages/02-plan/PLN-001.md) — completed and human-approved on 2026-11-29. The record links the approved plan, capacity scenarios, actual validation and accepted delivery risk. [Approval record](HUMAN_DECISIONS.md#pln-001-final-human-approval--2026-11-29)
 - [DES-001 — Design the LearnGraph architecture](stages/03-design/DES-001.md) — completed and human-approved on 2026-11-29. The record links the approved architecture, learning policy, provisional budget, safeguards and actual documentation validation. [Approval record](HUMAN_DECISIONS.md#des-001-final-human-approval--2026-11-29)
 - [BLD-001 — Private identity and first lesson entry](stages/04-build/BLD-001.md#final-human-approval-and-completion) — completed and human-approved on 2026-11-29 after the managed GitHub learner walkthrough and database isolation checks. A browser isolation check with two separate real GitHub accounts remains mandatory before public release. [Approval record](HUMAN_DECISIONS.md#bld-001-final-human-approval--2026-11-29)
+- [BLD-002 — Persist a response and resume in caching](stages/04-build/BLD-002.md#final-human-approval-and-completion) — completed and human-approved on 2026-11-29. Local tests and managed reads verified the saved assessment, resolved skip, resumed verification and sufficient-evidence decision. The record preserves the operator's resume-link report and its regression test. [Approval record](HUMAN_DECISIONS.md#bld-002-final-human-approval--2026-11-29)
 
 ## Stage directories
 

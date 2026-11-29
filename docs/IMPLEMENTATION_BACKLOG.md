@@ -31,7 +31,7 @@ PLN-001 · Human-approved backlog for future work. Estimates are focused solo ho
 - **Acceptance and tests.** Close and restart the learning session. Read the same evidence under the same account, obtain the expected action for uncertain and sufficient fixtures, and verify one completed attempt after a retry. Test persistence, identity scope and the browser journey. Follow with the protected preview and smoke checkpoint budgeted in DEP-001.
 - **Deliverables and commit.** Evidence write/read and returning recommendation. Commit the working two-session slice.
 - **Codex reasoning.** High for durable writes, retries and agreement between the displayed reason and stored history.
-- **Status.** BLD-001 prerequisite satisfied. Awaiting separate operator authorization to start.
+- **Status.** Completed and human-approved on 2026-11-29 after local validation, managed verification and the correction for resuming an unanswered Wraparound verification. [BLD-002 approval and evidence](../codex-evidence/stages/04-build/BLD-002.md#final-human-approval-and-completion)
 
 ### BLD-003 — Complete concept status and recommendation policy
 
@@ -132,6 +132,7 @@ PLN-001 · Human-approved backlog for future work. Estimates are focused solo ho
 - **Deliverables and commit.** Record preview access and smoke results with Build evidence. Record the final URL, run instructions and results with Deploy evidence. Commit each approved checkpoint as appropriate.
 - **Codex reasoning.** Medium for documented deployment and environment troubleshooting.
 - **Public release gate from BLD-001.** Use two separate real GitHub accounts in independent browser contexts. Create a private session under the first account and verify the second cannot open its classroom URL or read its session through the API. Record observed results and resolve any failure before public release. [Accepted BLD-001 limitation](../codex-evidence/stages/04-build/BLD-001.md#final-human-approval-and-completion)
+- **Public release gate carried forward in BLD-002.** Observe live token refresh past access-token expiry with the managed Supabase GitHub sign-in. Verify that the learner retains authorized access to the protected learning routes across refresh and record the result before public release. [BLD-002 approval and limitations](../codex-evidence/stages/04-build/BLD-002.md#final-human-approval-and-completion)
 
 ### AUT-001 — Automate repeatable checks
 

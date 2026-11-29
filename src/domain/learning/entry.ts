@@ -26,23 +26,24 @@ export type Lesson = {
   example: { introduction: string; steps: string[] };
   hint: string;
 };
+export type Activity = {
+  id: string;
+  kind: "explanation" | "verification" | "continue" | "assessment";
+  targetConcept: string;
+  reasonCode: string;
+  reason: string;
+  conceptPath: string[];
+  evidenceIds: string[];
+  optional: boolean;
+  controls: ("reviewed-hint" | "request-check" | "take-offer" | "skip" | "continue" | "inspect-evidence")[];
+};
 export type Session = {
   id: string;
   objective: Objective;
   mode: "live";
   step: number;
   revision: number;
-  lifecycle: "active";
+  lifecycle: "active" | "closed";
   path: string[];
-  nextActivity: {
-    id: string;
-    kind: "explanation";
-    targetConcept: string;
-    reasonCode: "objective-entry";
-    reason: string;
-    conceptPath: string[];
-    evidenceIds: string[];
-    optional: false;
-    controls: ["reviewed-hint"];
-  };
+  nextActivity: Activity;
 };

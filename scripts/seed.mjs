@@ -18,6 +18,16 @@ const schema = z.strictObject({
     hint: paragraph,
   }),
 });
+const cachingSchema = z.strictObject({
+  catalogVersion: z.literal("catalog-v2"),
+  objective: schema.shape.objective,
+  concepts: z.array(schema.shape.concept).length(5),
+  path: z.array(slug).length(5),
+  rationales: z.array(paragraph).length(4),
+  step: schema.shape.step,
+  lesson: schema.shape.lesson,
+}).refine(({ concepts, path }) => new Set(path).size === path.length &&
+  concepts.every(({ slug }, index) => slug === path[index]), "The required path must visit its reviewed concepts once in order.");
 
 const source = await readFile(new URL("../content/v1/entry.json", import.meta.url), "utf8");
 const entry = schema.parse(JSON.parse(source));
@@ -36,12 +46,34 @@ INSERT INTO learngraph.objective_step (catalog_version, objective_slug, step_no,
   VALUES (${sql(entry.catalogVersion, entry.objective.slug, entry.step, entry.concept.slug, JSON.stringify(entry.lesson))});
 `;
 
-const output = new URL("../db/migrations/002_catalog_v1.sql", import.meta.url);
-if (process.argv.includes("--check")) {
-  if ((await readFile(output, "utf8")).replaceAll("\r\n", "\n") !== seed) {
-    throw new Error("Reviewed seed differs from the checked-in migration");
+const caching = cachingSchema.parse(JSON.parse(await readFile(new URL("../content/v2/caching.json", import.meta.url), "utf8")));
+const cachingDigest = createHash("sha256").update(JSON.stringify({ entry, caching })).digest("hex");
+const cachingSeed = `-- Generated from content/v1/entry.json and content/v2/caching.json by node scripts/seed.mjs.
+-- Publish the expanded preview alongside the original catalog.
+SET LOCAL standard_conforming_strings = on;
+
+INSERT INTO learngraph.catalog (version, source_digest) VALUES (${sql(caching.catalogVersion, cachingDigest)});
+INSERT INTO learngraph.concept (catalog_version, concept_slug, label, description) VALUES
+${[entry.concept, ...caching.concepts].map((concept) => `  (${sql(caching.catalogVersion, concept.slug, concept.label, concept.description)})`).join(",\n")};
+INSERT INTO learngraph.concept_edge (catalog_version, dependent_slug, prerequisite_slug, kind, rationale) VALUES
+${caching.rationales.map((rationale, i) => `  (${sql(caching.catalogVersion, caching.path[i], caching.path[i + 1], "required", rationale)})`).join(",\n")},
+  (${sql(caching.catalogVersion, "wraparound", entry.concept.slug, "required", "Node and key positions must share a bounded ring for wraparound to apply.")});
+INSERT INTO learngraph.objective (catalog_version, objective_slug, title, summary) VALUES
+  (${sql(caching.catalogVersion, entry.objective.slug, entry.objective.title, entry.objective.summary)}),
+  (${sql(caching.catalogVersion, caching.objective.slug, caching.objective.title, caching.objective.summary)});
+INSERT INTO learngraph.objective_step (catalog_version, objective_slug, step_no, concept_slug, lesson) VALUES
+  (${sql(caching.catalogVersion, entry.objective.slug, entry.step, entry.concept.slug, JSON.stringify(entry.lesson))}),
+  (${sql(caching.catalogVersion, caching.objective.slug, caching.step, caching.path[0], JSON.stringify(caching.lesson))});
+`;
+
+for (const [filename, contents] of [["002_catalog_v1.sql", seed], ["004_caching_preview.sql", cachingSeed]]) {
+  const output = new URL(`../db/migrations/${filename}`, import.meta.url);
+  if (process.argv.includes("--check")) {
+    if ((await readFile(output, "utf8")).replaceAll("\r\n", "\n") !== contents) {
+      throw new Error(`Reviewed seed differs from ${filename}`);
+    }
+    console.log(`Reviewed seed matches ${filename}.`);
+  } else {
+    await writeFile(output, contents);
   }
-  console.log("Reviewed seed matches the migration.");
-} else {
-  await writeFile(output, seed);
 }

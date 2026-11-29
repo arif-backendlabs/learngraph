@@ -82,4 +82,15 @@ In the UND-001 final approval message, the operator approved the Understand deli
 - The operator accepted managed database isolation across separate learner contexts and requires a browser isolation test with two separate real GitHub accounts before public release. That browser test remains outstanding.
 - The operator authorized one local commit with the message `feat: add private learner entry and first consistent hashing lesson`. A push and BLD-002 require separate authorization. [Final task record](stages/04-build/BLD-001.md#final-human-approval-and-completion)
 
+## BLD-002 — 2026-11-29
+
+- The operator authorized BLD-002 implementation and local validation within the approved Build scope. Managed migration application, the BLD-002 commit, a push and the next task require separate authorization. [Operator brief](stages/04-build/BLD-002.md#original-prompt)
+- The operator later authorized applying only migrations `003` and `004` to the dedicated LearnGraph Supabase project after safety checks. They authorized restricted runtime verification and requested a walkthrough using their existing GitHub sign-in. Review of BLD-002, a commit, push and the next task remain separate decisions. [Managed verification](stages/04-build/BLD-002.md#managed-supabase-integration-and-verification)
+
+### BLD-002 final human approval — 2026-11-29
+
+- The operator approved BLD-002 based on the implementation, local validation, managed Supabase verification and completed learning walkthrough. They personally reported submitting `10` without reasoning or a hint, seeing a correct result and uncertain reasoning, and ending the session. They also reported that they could not return to the already-issued Wraparound verification through the available browser navigation.
+- The operator asked to preserve the resume-link report, investigation, fix and regression as human feedback evidence. They also confirmed the usage-limit interruption and asked that finalization keep managed verification separate from observed browser behavior. Real two-account GitHub browser isolation and live token refresh remain mandatory before public release. [Final task record](stages/04-build/BLD-002.md#final-human-approval-and-completion)
+- The operator authorized one local commit with the subject `feat: persist learning evidence and enable cross-session prerequisite recommendations`. A push requires separate authorization. The operator proposed UX-001, **Ocean of Knowledge Experience**, and reserved separate design and implementation approvals for that task.
+
 For later decisions, record the date, task ID, decision or feedback, source, supporting context and any follow-up. Use the [human review template](templates/HUMAN_REVIEW.md) for task reviews.

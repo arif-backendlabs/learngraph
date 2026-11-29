@@ -95,6 +95,28 @@ h1 { margin: 0; font-size: clamp(2.65rem, 5vw, 4.4rem); font-weight: 680; line-h
 .disclosure p, .disclosure ol { margin: 0 0 1rem; color: var(--muted); line-height: 1.65; }
 .disclosure ol { list-style: decimal; padding-left: 1.45rem; }
 .disclosure li + li { margin-top: .4rem; }
+.classroom:has(> article:only-child) { grid-template-columns: minmax(0, 43rem); margin-inline: auto; }
+.learning-card { display: grid; justify-items: start; gap: .85rem; margin-top: 1.4rem; padding: clamp(1rem, 3vw, 1.5rem); }
+.learning-card h2 { font-size: 1.35rem; font-weight: 680; }
+.learning-card h3, .prerequisite-path strong { font-weight: 680; }
+.learning-card p, .assessment-facts { line-height: 1.6; }
+.learning-card .disclosure { width: 100%; margin-top: 0; }
+.learning-card .disclosure p { margin: .4rem 0; }
+.learning-note, .prerequisite-path { color: var(--muted); }
+.learning-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.end-session, .learning-error { margin-top: 1.2rem; }
+.learning-error button { text-decoration: underline; cursor: pointer; }
+.answer-fields { display: grid; width: 100%; gap: .5rem; }
+.answer-fields label { font-weight: 650; }
+.answer-fields :is(input, textarea) { color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .45rem; padding: .65rem; font: inherit; }
+.answer-fields textarea { resize: vertical; }
+.saved-assessment { padding-block: .85rem; overflow-wrap: anywhere; }
+.saved-assessment + .saved-assessment { border-top: 1px solid var(--border); }
+.saved-assessment a { display: inline-block; margin-top: .7rem; color: var(--accent); text-decoration: underline; }
+.assessment-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35rem .85rem; overflow-wrap: anywhere; }
+.assessment-facts dt { font-weight: 650; }
+.assessment-facts dd { margin: 0; color: var(--muted); }
+.learning-card > .back-link { margin-bottom: 0; }
 
 @media (max-width: 767px) {
   .shell { width: calc(100% - 2rem); }
