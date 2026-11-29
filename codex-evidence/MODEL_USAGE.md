@@ -39,3 +39,15 @@ The operator selected High reasoning effort to analyze ambiguous requirements, c
 - Independent runtime verification: `NOT_RECORDED`
 
 The operator selected Medium for structured project decomposition, prioritization, dependency management and delivery planning from approved requirements. [Planning brief and task evidence](stages/02-plan/PLN-001.md)
+
+## DES-001 — Design the LearnGraph architecture
+
+- Task ID: `DES-001`
+- Lifecycle stage: Design
+- Date: 2026-11-29
+- Selected model: GPT-6.2 Sol
+- Reasoning effort: High
+- Selection and metadata source: Human operator, DES-001 brief
+- Independent runtime verification: `NOT_RECORDED`
+
+The operator specified High reasoning effort for the downstream consequences of architectural decisions, data modelling, security boundaries, learning algorithms and deployment constraints. [Design brief and task evidence](stages/03-design/DES-001.md)

@@ -3,6 +3,7 @@
 - [INIT-001 — Competition Initialization](stages/00-initialization/INIT-001.md) — the human operator approved the documentation and evidence framework on 2026-11-29. [Approval record](HUMAN_DECISIONS.md#init-001--2026-11-29)
 - [UND-001 — Understand the LearnGraph Problem](stages/01-understand/UND-001.md) — completed and human-approved on 2026-11-29. The evidence preserves four discovery rounds, the final audit, the approved requirements and protocol, and validation still to be performed.
 - [PLN-001 — Plan the LearnGraph implementation](stages/02-plan/PLN-001.md) — completed and human-approved on 2026-11-29. The record links the approved plan, capacity scenarios, actual validation and accepted delivery risk. [Approval record](HUMAN_DECISIONS.md#pln-001-final-human-approval--2026-11-29)
+- [DES-001 — Design the LearnGraph architecture](stages/03-design/DES-001.md) — completed and human-approved on 2026-11-29. The record links the approved architecture, learning policy, provisional budget, safeguards and actual documentation validation. [Approval record](HUMAN_DECISIONS.md#des-001-final-human-approval--2026-11-29)
 
 ## Stage directories
 
