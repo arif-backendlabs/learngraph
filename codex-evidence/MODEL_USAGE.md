@@ -27,3 +27,15 @@ The full initialization brief restates the rationale and is preserved in the [in
 - Independent runtime verification: `NOT_RECORDED`
 
 The operator selected High reasoning effort to analyze ambiguous requirements, challenge product assumptions, evaluate alternatives, identify meaningful differentiation and establish measurable success criteria. [Discovery brief and task evidence](stages/01-understand/UND-001.md)
+
+## PLN-001 — Plan the LearnGraph implementation
+
+- Task ID: `PLN-001`
+- Lifecycle stage: Plan
+- Date: 2026-11-29
+- Selected model: GPT-6.2 Sol
+- Reasoning effort: Medium
+- Selection and metadata source: Human operator
+- Independent runtime verification: `NOT_RECORDED`
+
+The operator selected Medium for structured project decomposition, prioritization, dependency management and delivery planning from approved requirements. [Planning brief and task evidence](stages/02-plan/PLN-001.md)

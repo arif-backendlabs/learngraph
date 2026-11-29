@@ -8,7 +8,7 @@ The intended learning loop diagnoses a gap, identifies a missing prerequisite or
 
 ## Project status
 
-Repository initialization is approved. Understand is complete and human-approved. The Plan stage awaits explicit authorization. [UND-001 final approval and evidence](codex-evidence/stages/01-understand/UND-001.md#final-human-approval-and-completion)
+Repository initialization, Understand and Plan are human-approved. Design awaits explicit authorization. [UND-001 final approval and evidence](codex-evidence/stages/01-understand/UND-001.md#final-human-approval-and-completion) · [Approved implementation plan](docs/IMPLEMENTATION_PLAN.md)
 
 - [Persistent repository instructions](AGENTS.md)
 - [Competition requirements](docs/COMPETITION_RULES.md)

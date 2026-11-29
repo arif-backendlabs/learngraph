@@ -40,4 +40,18 @@ In the UND-001 final approval message, the operator approved the Understand deli
 - Functional acceptance is independent of comparative performance. The application must meet its functional requirements in either comparison outcome. Record and investigate missed targets using the actual results and the frozen evaluation protocol. Educational-effectiveness claims require separate evidence.
 - The policy-matched comparison remains secondary and depends on feasibility and available time. The operator approved the local UND-001 completion commit. PLN-001 requires a separate instruction. [UND-001 approval and completion](stages/01-understand/UND-001.md#final-human-approval-and-completion)
 
+## PLN-001 — 2026-11-29
+
+- The operator supplied the PLN-001 brief in chat and directed planning based on the approved Understand scope. The brief selected GPT-6.2 Sol with Medium reasoning effort and requested evaluation of Vercel for frontend and backend during Design.
+- In reply to the planning questions, the operator supplied a December 25 submission date in Asia/Kolkata, 10 focused hours per week and a $20 cap. In the revision request, they confirmed December 25, 2026 as provisional, kept 10 h/week as confirmed capacity and specified USD 20 combined for infrastructure and AI API. They requested eligible free tiers where appropriate. The workshop date, official cutoff, blackout dates and spending allocation remain open.
+- The operator directed adaptive timeboxing, an early hosted nine-behavior slice and six checkpoints using actual effort. They preserved all seven requirements, 13 deferred capabilities and the primary 36-run comparison, and permitted deferring the optional external pilot and secondary comparison if capacity is insufficient. They requested 10 h/week, conditional 20 h/week and minimum buffered full-submission scenarios.
+- The dates express targets. Any availability increase, P0 scope change or Design authorization still requires operator direction. [Plan record](stages/02-plan/PLN-001.md) · [Timeline](../docs/DELIVERY_TIMELINE.md)
+
+### PLN-001 final human approval — 2026-11-29
+
+- In the final Plan approval message, the operator explicitly approved the revised implementation plan, backlog, dependency structure, timeline, testing strategy, risk register, requirements traceability and definition of done.
+- Confirmed availability remains 10 hours per week. Additional availability is conditional. December 25, 2026 in Asia/Kolkata and USD 20 combined for infrastructure and AI API remain provisional. The operator accepted that the complete MVP and submission exceed confirmed capacity and retained the full scope.
+- The operator approved prioritizing the protected, hosted two-session slice and re-estimating at the checkpoints from actual effort. All seven functional requirements, 13 deferred capabilities and the 36-run primary comparison remain in scope as previously defined. The external usability pilot and secondary comparison may be deferred for capacity. Any departure from approved acceptance requires explicit review. Partial results must disclose unmet criteria.
+- The operator authorized a local Plan completion commit with the message `docs: complete LearnGraph implementation planning`. They directed that DES-001 and application implementation await a later instruction and that nothing be pushed automatically. [Plan completion record](stages/02-plan/PLN-001.md#final-human-approval-and-completion)
+
 For later decisions, record the date, task ID, decision or feedback, source, supporting context and any follow-up. Use the [human review template](templates/HUMAN_REVIEW.md) for task reviews.
